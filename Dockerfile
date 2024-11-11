@@ -49,12 +49,14 @@ ENV PUPPETEER_EXECUTABLE_PATH "/usr/bin/google-chrome-stable"
 
 # Install necessary dependencies for Puppeteer's Chrome
 # These dependencies are required to run Puppeteer/Chrome in a headless environment
+# The contrib.list changes for ttf-mscorefonts-installer
 RUN apt-get update && \
     apt-get install -y wget gnupg2 ca-certificates apt-transport-https software-properties-common && \
     wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - && \
     sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list' && \
+    echo "deb http://deb.debian.org/debian bookworm contrib non-free" > /etc/apt/sources.list.d/contrib.list && \
     apt-get update && \
-    apt-get install -y google-chrome-stable --no-install-recommends && \
+    apt-get install -y google-chrome-stable ttf-mscorefonts-installer fonts-ipafont-gothic fonts-wqy-zenhei fonts-thai-tlwg fonts-kacst fonts-freefont-ttf libxss1 --no-install-recommends && \
     rm -rf /var/lib/apt/lists/* && \
     apt-get clean
 
@@ -84,7 +86,7 @@ RUN mv robots-disallow.txt ./static/robots.txt
 RUN npm run build:graphql
 
 # Expose the app port
-EXPOSE 8080
+EXPOSE 4173
 
 # Build project
 RUN npm run build
